@@ -77,10 +77,7 @@
                 grid-template-columns: 0 1fr;
             }
             body.side-closed .side {
-                width: 0;
-                padding: 0;
-                border-right: none;
-                overflow: hidden;
+                display: none;
             }
             .side {
                 background: var(--sf);
@@ -4702,7 +4699,7 @@
                     e.target.classList.toggle("show");
             });
             function toggleSide() {
-                if (window.innerWidth <= 860) {
+                if (window.innerWidth <= 700) {
                     document.getElementById("side").classList.toggle("open");
                 } else {
                     document.body.classList.toggle("side-closed");
