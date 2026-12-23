@@ -73,6 +73,15 @@
                 grid-template-columns: 250px 1fr;
                 min-height: 100vh;
             }
+            body.side-closed .app {
+                grid-template-columns: 0 1fr;
+            }
+            body.side-closed .side {
+                width: 0;
+                padding: 0;
+                border-right: none;
+                overflow: hidden;
+            }
             .side {
                 background: var(--sf);
                 border-right: 1px solid var(--bd);
@@ -163,7 +172,7 @@
                 color: #fff;
             }
             .burger {
-                display: none;
+                display: inline-flex;
             }
             .content {
                 padding: 20px 22px 60px;
@@ -498,14 +507,7 @@
             </aside>
             <div class="main">
                 <header class="top">
-                    <button
-                        class="btn sm burger"
-                        onclick="
-                            document
-                                .getElementById('side')
-                                .classList.toggle('open')
-                        "
-                    >
+                    <button class="btn sm burger" onclick="toggleSide()">
                         ☰
                     </button>
                     <div class="search">
@@ -4699,6 +4701,13 @@
                 )
                     e.target.classList.toggle("show");
             });
+            function toggleSide() {
+                if (window.innerWidth <= 860) {
+                    document.getElementById("side").classList.toggle("open");
+                } else {
+                    document.body.classList.toggle("side-closed");
+                }
+            }
             render();
         </script>
     </body>
