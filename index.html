@@ -74,10 +74,10 @@
                 min-height: 100vh;
             }
             body.side-closed .app {
-                grid-template-columns: 0 1fr;
+                grid-template-columns: 0 1fr !important;
             }
             body.side-closed .side {
-                display: none;
+                display: none !important;
             }
             .side {
                 background: var(--sf);
@@ -468,6 +468,22 @@
                 }
                 .content {
                     padding: 14px 12px 60px;
+                }
+            }
+            /* Компьютер: сворачивание / разворачивание */
+            @media (min-width: 861px) {
+                body.side-closed .app {
+                    grid-template-columns: 0 1fr;
+                }
+                body.side-closed .side {
+                    display: none;
+                }
+            }
+
+            /* Телефон: выдвижное меню */
+            @media (max-width: 860px) {
+                .side.open {
+                    left: 0;
                 }
             }
         </style>
@@ -4699,7 +4715,7 @@
                     e.target.classList.toggle("show");
             });
             function toggleSide() {
-                if (window.innerWidth <= 700) {
+                if (window.innerWidth <= 860) {
                     document.getElementById("side").classList.toggle("open");
                 } else {
                     document.body.classList.toggle("side-closed");
